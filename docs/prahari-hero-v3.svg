@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgV3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050506" />
+      <stop offset="55%" stop-color="#110d0a" />
+      <stop offset="100%" stop-color="#080809" />
+    </linearGradient>
+    <radialGradient id="glowV3" cx="75%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#d4894e" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#905831" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#050506" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="emeraldV3" cx="75%" cy="48%" r="22%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#050506" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ridgeStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#905831" stop-opacity="0.15" />
+      <stop offset="45%" stop-color="#d4894e" stop-opacity="0.9" />
+      <stop offset="80%" stop-color="#10b981" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#905831" stop-opacity="0.15" />
+    </linearGradient>
+    <linearGradient id="beamV3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d4894e" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#d4894e" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="clipV3">
+      <rect width="900" height="300" rx="18" />
+    </clipPath>
+    <style>
+      @keyframes blinkV3 { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+      @keyframes flowV3 { to { stroke-dashoffset: -32; } }
+      .ledV3 { animation: blinkV3 1.8s ease-in-out infinite; }
+      .geoV3 { stroke-dasharray: 8 8; animation: flowV3 2s linear infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#clipV3)">
+    <!-- Deep Obsidian Canvas -->
+    <rect width="900" height="300" fill="url(#bgV3)" />
+    <rect width="900" height="300" fill="url(#glowV3)" />
+    <rect width="900" height="300" fill="url(#emeraldV3)" />
+
+    <!-- Minimal Mountain Silhouette & Animated Geo-Fence Ridge -->
+    <path d="M 0 245 L 130 205 L 245 228 L 365 178 L 485 218 L 605 182 L 735 220 L 900 185 L 900 300 L 0 300 Z" fill="#120e0b" fill-opacity="0.88" />
+    <path d="M 0 245 L 130 205 L 245 228 L 365 178 L 485 218 L 605 182 L 735 220 L 900 185" fill="none" stroke="url(#ridgeStroke)" stroke-width="2" />
+    <path d="M 0 262 L 150 226 L 270 246 L 395 202 L 515 236 L 640 204 L 770 238 L 900 208" fill="none" stroke="#10b981" stroke-opacity="0.32" stroke-width="1.2" class="geoV3" />
+
+    <!-- Moving Geo-Beacon -->
+    <circle r="4" fill="#10b981">
+      <animateMotion dur="7s" repeatCount="indefinite" path="M 0 262 L 150 226 L 270 246 L 395 202 L 515 236 L 640 204 L 770 238 L 900 208" />
+    </circle>
+
+    <!-- Clean Left Editorial Typography (Generous Whitespace) -->
+    <rect x="54" y="48" width="230" height="26" rx="13" fill="#ffffff" fill-opacity="0.05" stroke="#905831" stroke-opacity="0.55" />
+    <circle cx="71" cy="61" r="3.5" fill="#10b981" class="ledV3" />
+    <text x="84" y="65" font-family="'Courier New', monospace" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#e2b48a">SIH 2026 · MDoNER</text>
+
+    <text x="54" y="142" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="700" letter-spacing="3" fill="#ffffff">PRAHARI</text>
+    <text x="386" y="138" font-family="Georgia, serif" font-size="26" fill="#d4894e" opacity="0.85">प्रहरी</text>
+
+    <text x="56" y="178" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="400" letter-spacing="0.4" fill="#d1d5db">Smart Tourist Safety &amp; Geo-Intelligence</text>
+
+    <!-- Right Eye-Catching Orbital Shield -->
+    <g transform="translate(690, 145)">
+      <circle r="102" fill="none" stroke="#905831" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="5 7">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="24s" repeatCount="indefinite" />
+      </circle>
+      <circle r="78" fill="none" stroke="#d4894e" stroke-opacity="0.5" stroke-width="1.6" stroke-dasharray="30 14 8 14">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Radar Sweep -->
+      <path d="M 0 0 L 0 -78 A 78 78 0 0 1 68 -39 Z" fill="url(#beamV3)">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5.5s" repeatCount="indefinite" />
+      </path>
+
+      <!-- Expanding Pulse -->
+      <circle r="16" fill="none" stroke="#10b981" stroke-width="1.4">
+        <animate attributeName="r" values="16;96" dur="3.2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.75;0" dur="3.2s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Shield Icon -->
+      <path d="M0,-38 L31,-25 V5 C31,26 17,41 0,48 C-17,41 -31,26 -31,5 V-25 Z" fill="#0c0a09" stroke="#d4894e" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M0,-25 L19,-16 V3 C19,17 10,28 0,33 C-10,28 -19,17 -19,3 V-16 Z" fill="#905831" fill-opacity="0.22" />
+      <circle cx="0" cy="3" r="5" fill="#10b981" class="ledV3" />
+    </g>
+  </g>
+
+  <rect x="0.5" y="0.5" width="899" height="299" rx="17.5" fill="none" stroke="#905831" stroke-opacity="0.45" />
+</svg>
