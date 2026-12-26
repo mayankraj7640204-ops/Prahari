@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1d15" />
+      <stop offset="55%" stop-color="#133426" />
+      <stop offset="100%" stop-color="#1c4935" />
+    </linearGradient>
+    <radialGradient id="emblemGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3ecf8e" stop-opacity="0.22" />
+      <stop offset="65%" stop-color="#d9c598" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#0b1d15" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3ecf8e" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#3ecf8e" stop-opacity="0" />
+    </linearGradient>
+    <style>
+      @keyframes pulseRing {
+        0%, 100% { opacity: 0.25; transform: scale(1); }
+        50% { opacity: 0.55; transform: scale(1.04); }
+      }
+      @keyframes dotPulse {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 1; }
+      }
+      .ring-outer {
+        transform-origin: 695px 125px;
+        animation: pulseRing 4s ease-in-out infinite;
+      }
+      .ring-inner {
+        transform-origin: 695px 125px;
+        animation: pulseRing 4s ease-in-out 1.2s infinite;
+      }
+      .live-dot {
+        animation: dotPulse 2s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+
+  <!-- Main Card -->
+  <rect width="860" height="250" rx="16" fill="url(#bgGrad)" />
+  <rect x="0.5" y="0.5" width="859" height="249" rx="15.5" fill="none" stroke="#2d5a45" stroke-opacity="0.55" />
+
+  <!-- Subtle Grid Texture -->
+  <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+    <line x1="0" y1="62" x2="860" y2="62" />
+    <line x1="0" y1="125" x2="860" y2="125" />
+    <line x1="0" y1="188" x2="860" y2="188" />
+    <line x1="215" y1="0" x2="215" y2="250" />
+    <line x1="430" y1="0" x2="430" y2="250" />
+    <line x1="645" y1="0" x2="645" y2="250" />
+  </g>
+
+  <!-- Top Pill Badge -->
+  <rect x="44" y="30" width="214" height="24" rx="12" fill="#ffffff" fill-opacity="0.07" stroke="#d9c598" stroke-opacity="0.35" />
+  <circle cx="59" cy="42" r="3.2" fill="#3ecf8e" class="live-dot" />
+  <text x="70" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#d9c598">SIH 2026 · MINISTRY OF DONER</text>
+
+  <!-- Title & Subtitle -->
+  <text x="44" y="100" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#ffffff" letter-spacing="-0.5">Prahari</text>
+  <text x="44" y="130" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#c7d9cf">प्रहरी — Smart Tourist Safety &amp; Geo-Intelligence</text>
+
+  <!-- Feature Line -->
+  <text x="44" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#98b8a8">AI Incident Sentinel  ·  Live Geo-Fencing  ·  SHA-256 Digital ILP  ·  Offline SOS</text>
+
+  <!-- Bottom Tech Pills -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#e6f0eb">
+    <rect x="44" y="184" width="112" height="28" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.14" />
+    <text x="100" y="202" text-anchor="middle">Gemini 2.5 Flash</text>
+
+    <rect x="166" y="184" width="110" height="28" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.14" />
+    <text x="221" y="202" text-anchor="middle">Leaflet + OSRM</text>
+
+    <rect x="286" y="184" width="112" height="28" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.14" />
+    <text x="342" y="202" text-anchor="middle">Supabase + RLS</text>
+
+    <rect x="408" y="184" width="118" height="28" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.14" />
+    <text x="467" y="202" text-anchor="middle">SHA-256 QR Pass</text>
+  </g>
+
+  <!-- Right Emblem: Animated Radar + Shield -->
+  <circle cx="695" cy="125" r="105" fill="url(#emblemGlow)" />
+
+  <circle cx="695" cy="125" r="82" fill="none" stroke="#d9c598" stroke-opacity="0.18" stroke-width="1" class="ring-outer" />
+  <circle cx="695" cy="125" r="58" fill="#0d261b" fill-opacity="0.65" stroke="#3ecf8e" stroke-opacity="0.32" stroke-width="1.2" class="ring-inner" />
+
+  <!-- Rotating Radar Sweep -->
+  <g>
+    <path d="M 695 125 L 695 67 A 58 58 0 0 1 745 96 Z" fill="url(#sweepGrad)">
+      <animateTransform attributeName="transform" type="rotate" from="0 695 125" to="360 695 125" dur="7s" repeatCount="indefinite" />
+    </path>
+  </g>
+
+  <!-- Shield Icon -->
+  <path d="M695 92 L720 102 V122 C720 139 709 152 695 158 C681 152 670 139 670 122 V102 Z" fill="#133426" stroke="#d9c598" stroke-width="2.2" stroke-linejoin="round" />
+  <!-- Geo Pin / Sentinel Core inside Shield -->
+  <circle cx="695" cy="121" r="7" fill="none" stroke="#3ecf8e" stroke-width="2" />
+  <circle cx="695" cy="121" r="2.5" fill="#d9c598" class="live-dot" />
+
+  <!-- Floating Accent Particles -->
+  <circle cx="608" cy="76" r="2.2" fill="#d9c598" opacity="0.65">
+    <animate attributeName="cy" values="76;68;76" dur="4.5s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0.3;0.85;0.3" dur="4.5s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="786" cy="82" r="2" fill="#3ecf8e" opacity="0.7">
+    <animate attributeName="cy" values="82;90;82" dur="5s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0.35;0.9;0.35" dur="5s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="622" cy="182" r="1.8" fill="#3ecf8e" opacity="0.55">
+    <animate attributeName="cy" values="182;174;182" dur="3.8s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="774" cy="176" r="2.4" fill="#d9c598" opacity="0.6">
+    <animate attributeName="cy" values="176;168;176" dur="4.2s" repeatCount="indefinite" />
+  </circle>
+</svg>

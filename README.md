@@ -1,49 +1,86 @@
-# 🛡️ Prahari | Smart Tourist Safety Monitoring System
-
 <div align="center">
-  <img src="https://img.shields.io/badge/SIH-2026-orange.svg" alt="SIH" />
-  <img src="https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=flat&logo=supabase&logoColor=white" alt="Supabase" />
+  <img src="docs/hero-banner.svg" alt="Prahari — SIH 2026 Smart Tourist Safety Banner" width="100%" />
+
+  <h3>The AI-Powered Guardian for Safe &amp; Smart Tourism.</h3>
+
+  <p>
+    <img src="https://img.shields.io/badge/SIH-2026-E86F2C?style=for-the-badge" alt="SIH 2026" />
+    <img src="https://img.shields.io/badge/REACT-19.2-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" />
+    <img src="https://img.shields.io/badge/TYPESCRIPT-6.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 6.0" />
+    <img src="https://img.shields.io/badge/VITE-8.2-2E8B57?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8.2" />
+    <img src="https://img.shields.io/badge/FRAMER%20MOTION-13.1-B5651D?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion 13" />
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/SUPABASE-POSTGRESQL%20%2B%20AUTH-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase PostgreSQL + Auth" />
+    <img src="https://img.shields.io/badge/GOOGLE%20GEMINI-2.5%20FLASH-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini 2.5 Flash" />
+    <img src="https://img.shields.io/badge/LEAFLET%20%2B%20OSRM-GEO--INTELLIGENCE-199900?style=for-the-badge&logo=leaflet&logoColor=white" alt="Leaflet + OSRM" />
+  </p>
 </div>
 
-<br />
+---
 
-**Prahari** (The Guardian) is an AI-powered, decentralized tourist safety companion and regional monitoring dashboard. Developed for the **Smart India Hackathon**, this platform provides a seamless safety net for tourists exploring the North Eastern Region (NER) of India using Geo-Fencing, predictive AI, and Blockchain-based Digital IDs.
+## Overview
 
-### 🏢 Problem Statement
-**Ministry:** Ministry of Development of North Eastern Region  
-**Task:** Smart Tourist Safety Monitoring & Incident Response System using AI, Geo-Fencing, and Blockchain-based Digital ID.
+**Prahari (प्रहरी)** is a smart tourist safety monitoring and incident response ecosystem built strictly for **Smart India Hackathon (SIH 2026)** under the **Ministry of Development of North Eastern Region (MDoNER)** problem statement: *"Smart Tourist Safety Monitoring & Incident Response System using AI, Geo-Fencing, and Blockchain-based Digital ID."* It unifies **live spatial geo-fencing**, **SHA-256 cryptographic Inner Line Permits (ILP)**, **Gemini 2.5 Flash** risk intelligence, **OSRM safe route planning**, and an **offline SMS/GPS emergency beacon** backed by **Supabase PostgreSQL**.
+
+<div align="center">
+  <img src="docs/architecture.svg" alt="Prahari System Architecture" width="100%" />
+</div>
 
 ---
 
-## ✨ Core Features
+## Key Features
 
-The platform features a dual-interface system connected to a unified real-time database, ensuring tourists feel safe while authorities have the data they need to act swiftly.
-
-### 🎒 Tourist Companion App (User View)
-Designed with a calming, organic, and premium aesthetic to provide reassurance without feeling intrusive.
-* **Live Geo-Fence Map:** Real-time spatial tracking overlaying tourist movement against geofenced administrative borders, safe corridors, and restricted zones.
-* **Blockchain Digital Pass (ILP):** Instant QR-code access to verified Inner Line Permits and travel credentials stored securely on the blockchain.
-* **AI Incident Sentinel:** Predictive hazard alerts warning travelers of localized weather extremes, roadblocks, or route deviations.
-* **One-Tap Emergency SOS:** Direct incident reporting interface with automated audio/location pinging to regional dispatchers.
-* **Community & Offline Beacon:** Mesh-network/SMS-based offline check-ins for remote valleys where cell reception drops.
-
-### 🚨 Authority Command Center (Admin View)
-A sleek, high-contrast, industrial-grade monitoring dashboard for police forces and tourism officers.
-* **Macro Threat Map:** Interactive heatmap displaying tourist density concentrations, geo-fence breaches, and real-time response unit locations.
-* **SOS Incident Dispatch Queue:** High-priority incoming distress signals ranked by AI-assessed severity scores for immediate action.
-* **Permit Verification Hub:** Live feed of pending Blockchain Digital IDs and Inner Line Permits requiring manual authority sign-off.
-* **Live Metrics:** Real-time tracking of active tourists in the region, pending alerts, and system health.
+| Module | Description |
+| :--- | :--- |
+| **Editorial Landing & Onboarding** | Animated hero, feature showcase, and role-based authentication (`Landing.tsx`, `Hero.tsx`, `Features.tsx`, `Login.tsx`, `useAuth.ts`). |
+| **Tourist Command Dashboard** | Central traveler hub displaying active **SHA-256 QR permits**, live **Leaflet** map context, and quick-access safety tools (`TouristDashboard.tsx`, `TouristLayout.tsx`). |
+| **Live Geo-Fence & SOS** | Real-time GPS tracking against administrative `geo_zones` from Supabase with instant **SOS alert** dispatch to `sos_alerts` (`GeoFencePage.tsx`, `TouristLayout.tsx`). |
+| **Blockchain Digital Pass (ILP)** | Tamper-evident `SHA256` permit generation with `react-qr-code` passes, traveler profiles, and instant checkpoint verification (`TouristLayout.tsx`, `TravelerProfilePage.tsx`). |
+| **AI Incident Sentinel** | Real-time **Open-Meteo** weather telemetry paired with **Gemini 2.5 Flash** regional risk briefings and hazard advisories (`SentinelPage.tsx`, `gemini.ts`). |
+| **Safe Route Planner** | Multi-modal routing via **Nominatim** smart AI geocoding + **OSRM** (`router.project-osrm.org`) with safety scoring and flight/transit fallbacks (`SafeRoutePlannerPage.tsx`). |
+| **AI Itinerary Planner** | Destination-aware day-by-day travel schedules with expandable timelines and persistent prep checklists (`ItineraryPlannerPage.tsx`). |
+| **Offline Emergency Beacon** | Low-connectivity fallback broadcasting coordinates to `emergencies` and generating `sms:112` distress payloads (`OfflineBeaconPage.tsx`). |
+| **Authority Command Center** | Live police & tourism dashboard with **QR Permit Scanner** (`@yudiel/react-qr-scanner`), `geo_zones` management, SOS dispatch queue, and incident logs (`AdminDashboard.tsx`, `IncidentHistoryPage.tsx`). |
 
 ---
 
-## 🛠️ Tech Stack
+## SIH 2026 Problem Statement Alignment
 
-* **Frontend:** React (Vite), TypeScript, Tailwind CSS
-* **Backend as a Service (BaaS):** Supabase (PostgreSQL, Auth, RLS)
-* **Maps & Geo-Fencing:** Mapbox GL / Leaflet
-* **State Management & Data Fetching:** React Query (Optional) / Supabase Client
+| SIH 2026 Requirement | Prahari Implementation |
+| :--- | :--- |
+| **Ministry & Domain** | **Ministry of Development of North Eastern Region (MDoNER)** — Travel & Tourism Safety. |
+| **AI-Based Risk & Anomaly Monitoring** | **Gemini 2.5 Flash** (`gemini.ts`) + **Open-Meteo** weather feeds (`SentinelPage.tsx`) for predictive hazard alerts and safe route scoring. |
+| **Geo-Fencing & Zone Alerts** | Interactive **Leaflet** maps (`GeoFencePage.tsx`) synced with Supabase `geo_zones` to monitor safe corridors and restricted borders. |
+| **Blockchain / Cryptographic Digital ID** | `crypto-js` `SHA256` hashed **Inner Line Permits** (`ilp_permits`) rendered as scannable QR passes and verified in `AdminDashboard.tsx`. |
+| **Rapid Incident & Offline Response** | One-tap `sos_alerts` dispatch + `OfflineBeaconPage.tsx` (`emergencies` sync and `sms:112` fallback for remote valleys). |
 
 ---
+
+## Tech Stack
+
+- **Frontend:** React `19.2`, TypeScript `6.0`, Vite `8.2`, Tailwind CSS `3.4`, Framer Motion `13.1`, React Router `7.18`
+- **Maps & Geo-Intelligence:** Leaflet `1.9`, React-Leaflet `5.0`, OSRM Routing API, OpenStreetMap Nominatim, Open-Meteo API
+- **AI & Cryptography:** `@google/genai` (`gemini-2.5-flash`), `crypto-js` (`SHA256`), `react-qr-code`, `@yudiel/react-qr-scanner`
+- **Backend & Database:** Supabase (`@supabase/supabase-js` `2.112`) — PostgreSQL, Auth, Row-Level Security (`tourists`, `traveler_profiles`, `admin_users`, `ilp_permits`, `geo_zones`, `sos_alerts`, `emergencies`)
+
+---
+
+## Local Setup
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/mayankraj7640204-ops/Prahari.git
+cd Prahari/frontend
+
+# 2. Install dependencies
+npm install
+
+# 3. Configure environment variables in frontend/.env.local
+# VITE_SUPABASE_URL=your_supabase_project_url
+# VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+# VITE_GEMINI_API_KEY=your_gemini_api_key
+
+# 4. Start the development server
+npm run dev
+```

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 240" width="100%" height="100%">
+  <defs>
+    <style>
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -20; }
+      }
+      .flow-line {
+        stroke-dasharray: 5 5;
+        animation: dashFlow 1.2s linear infinite;
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect width="860" height="240" rx="14" fill="#f6f4ee" stroke="#e2ddd0" stroke-width="1.2" />
+
+  <!-- Left Node: Tourist & Field Input -->
+  <rect x="28" y="45" width="196" height="150" rx="12" fill="#ffffff" stroke="#dcd6c8" stroke-width="1.2" />
+  <text x="126" y="74" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#8b7d65">TOURIST &amp; FIELD INPUT</text>
+  <text x="126" y="106" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#1f2924">GPS · SOS · Permit</text>
+  <text x="126" y="134" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#5e6862">Live Coordinates &amp; Geo-Fence</text>
+  <text x="126" y="154" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#5e6862">QR Check-in &amp; Route Query</text>
+
+  <!-- Center Node: Prahari Core -->
+  <rect x="304" y="28" width="242" height="184" rx="14" fill="#103324" />
+  <text x="425" y="58" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1.4" fill="#9cc4b0">PRAHARI CORE</text>
+  <text x="425" y="92" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#ffffff">React 19 + Vite 8</text>
+  <text x="425" y="122" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#cde0d6">Geo-Fence &amp; Risk Engine</text>
+  <text x="425" y="143" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#cde0d6">SHA-256 Digital ILP Verification</text>
+  <text x="425" y="168" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#e6be63">Dual Auth (Tourist + Admin)</text>
+
+  <!-- Right Nodes -->
+  <!-- Node 1: Gemini -->
+  <rect x="626" y="24" width="206" height="54" rx="10" fill="#ffffff" stroke="#dcd6c8" stroke-width="1.2" />
+  <text x="729" y="47" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1f2924">Gemini 2.5 Flash</text>
+  <text x="729" y="64" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#68726c">Sentinel · Itineraries · Safe Routes</text>
+
+  <!-- Node 2: Supabase -->
+  <rect x="626" y="93" width="206" height="54" rx="10" fill="#ffffff" stroke="#dcd6c8" stroke-width="1.2" />
+  <text x="729" y="116" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1f2924">Supabase PostgreSQL</text>
+  <text x="729" y="133" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#68726c">Tourists · ILP · SOS · Geo-Zones</text>
+
+  <!-- Node 3: Maps & Weather -->
+  <rect x="626" y="162" width="206" height="54" rx="10" fill="#ffffff" stroke="#dcd6c8" stroke-width="1.2" />
+  <text x="729" y="185" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1f2924">Leaflet · OSRM · Open-Meteo</text>
+  <text x="729" y="202" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#68726c">Live Maps · Routing · Weather</text>
+
+  <!-- Animated Connector Lines -->
+  <path id="pIn" d="M 224 120 L 304 120" fill="none" stroke="#b98a48" stroke-width="2" class="flow-line" />
+  <path id="pOut1" d="M 546 96 L 626 51" fill="none" stroke="#2d7a56" stroke-width="2" class="flow-line" />
+  <path id="pOut2" d="M 546 120 L 626 120" fill="none" stroke="#b98a48" stroke-width="2" class="flow-line" />
+  <path id="pOut3" d="M 546 144 L 626 189" fill="none" stroke="#2d7a56" stroke-width="2" class="flow-line" />
+
+  <!-- Animated Moving Pulses -->
+  <circle r="3.5" fill="#b98a48">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 224 120 L 304 120" />
+  </circle>
+  <circle r="3.5" fill="#2d7a56">
+    <animateMotion dur="2.1s" repeatCount="indefinite" path="M 546 96 L 626 51" />
+  </circle>
+  <circle r="3.5" fill="#b98a48">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 546 120 L 626 120" />
+  </circle>
+  <circle r="3.5" fill="#2d7a56">
+    <animateMotion dur="2.1s" repeatCount="indefinite" path="M 546 144 L 626 189" />
+  </circle>
+</svg>
