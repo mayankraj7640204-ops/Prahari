@@ -1,19 +1,19 @@
 <div align="center">
-  <img src="docs/hero-banner.svg" alt="Prahari — SIH 2026 Smart Tourist Safety Banner" width="100%" />
+  <img src="docs/hero-banner.svg" alt="Prahari — SIH 2026 Tactical Geo-Intelligence Banner" width="100%" />
 
-  <h3>The AI-Powered Guardian for Safe &amp; Smart Tourism.</h3>
+  <h3>Smart Tourist Safety Monitoring &amp; Incident Response System — SIH 2026.</h3>
 
   <p>
-    <img src="https://img.shields.io/badge/SIH-2026-E86F2C?style=for-the-badge" alt="SIH 2026" />
-    <img src="https://img.shields.io/badge/REACT-19.2-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" />
-    <img src="https://img.shields.io/badge/TYPESCRIPT-6.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 6.0" />
-    <img src="https://img.shields.io/badge/VITE-8.2-2E8B57?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8.2" />
-    <img src="https://img.shields.io/badge/FRAMER%20MOTION-13.1-B5651D?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion 13" />
+    <img src="https://img.shields.io/badge/SIH%202026-MINISTRY%20OF%20DONER-905831?style=for-the-badge" alt="SIH 2026 Ministry of DoNER" />
+    <img src="https://img.shields.io/badge/REACT-19.2-0A0A0A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19.2" />
+    <img src="https://img.shields.io/badge/TYPESCRIPT-6.0-1A1A1A?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript 6.0" />
+    <img src="https://img.shields.io/badge/VITE-8.2-0A0A0A?style=for-the-badge&logo=vite&logoColor=FFD62E" alt="Vite 8.2" />
+    <img src="https://img.shields.io/badge/FRAMER%20MOTION-13.1-905831?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion 13.1" />
   </p>
   <p>
-    <img src="https://img.shields.io/badge/SUPABASE-POSTGRESQL%20%2B%20AUTH-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase PostgreSQL + Auth" />
-    <img src="https://img.shields.io/badge/GOOGLE%20GEMINI-2.5%20FLASH-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini 2.5 Flash" />
-    <img src="https://img.shields.io/badge/LEAFLET%20%2B%20OSRM-GEO--INTELLIGENCE-199900?style=for-the-badge&logo=leaflet&logoColor=white" alt="Leaflet + OSRM" />
+    <img src="https://img.shields.io/badge/SUPABASE-POSTGRESQL%20%2B%20RLS-10B981?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase PostgreSQL + RLS" />
+    <img src="https://img.shields.io/badge/GOOGLE%20GEMINI-2.5%20FLASH-1A1A1A?style=for-the-badge&logo=googlegemini&logoColor=4285F4" alt="Google Gemini 2.5 Flash" />
+    <img src="https://img.shields.io/badge/LEAFLET%20%2B%20OSRM-GEO--INTELLIGENCE-905831?style=for-the-badge&logo=leaflet&logoColor=white" alt="Leaflet + OSRM" />
   </p>
 </div>
 
@@ -21,10 +21,16 @@
 
 ## Overview
 
-**Prahari (प्रहरी)** is a smart tourist safety monitoring and incident response ecosystem built strictly for **Smart India Hackathon (SIH 2026)** under the **Ministry of Development of North Eastern Region (MDoNER)** problem statement: *"Smart Tourist Safety Monitoring & Incident Response System using AI, Geo-Fencing, and Blockchain-based Digital ID."* It unifies **live spatial geo-fencing**, **SHA-256 cryptographic Inner Line Permits (ILP)**, **Gemini 2.5 Flash** risk intelligence, **OSRM safe route planning**, and an **offline SMS/GPS emergency beacon** backed by **Supabase PostgreSQL**.
+**Prahari (प्रहरी)** is built strictly for **Smart India Hackathon (SIH 2026)** under the **Ministry of Development of North Eastern Region (MDoNER)** problem statement: *"Smart Tourist Safety Monitoring & Incident Response System using AI, Geo-Fencing, and Blockchain-based Digital ID."* Designed with an obsidian-and-bronze dual-perspective interface, it connects **live spatial geo-fencing**, **SHA-256 cryptographic Inner Line Permits (ILP)**, **Gemini 2.5 Flash** risk telemetry, **OSRM safe route planning**, and an **offline `sms:112` emergency beacon** backed by **Supabase PostgreSQL**.
 
 <div align="center">
-  <img src="docs/architecture.svg" alt="Prahari System Architecture" width="100%" />
+  <img src="docs/live-workflow.svg" alt="Prahari End-to-End Safety Lifecycle" width="100%" />
+</div>
+
+<br />
+
+<div align="center">
+  <img src="docs/architecture.svg" alt="Prahari Dual-Perspective System Architecture" width="100%" />
 </div>
 
 ---
@@ -33,7 +39,7 @@
 
 | Module | Description |
 | :--- | :--- |
-| **Editorial Landing & Onboarding** | Animated hero, feature showcase, and role-based authentication (`Landing.tsx`, `Hero.tsx`, `Features.tsx`, `Login.tsx`, `useAuth.ts`). |
+| **Editorial Landing & Role Auth** | Animated hero, feature showcase, and dual Tourist/Admin authentication (`Landing.tsx`, `Hero.tsx`, `Features.tsx`, `Login.tsx`, `useAuth.ts`). |
 | **Tourist Command Dashboard** | Central traveler hub displaying active **SHA-256 QR permits**, live **Leaflet** map context, and quick-access safety tools (`TouristDashboard.tsx`, `TouristLayout.tsx`). |
 | **Live Geo-Fence & SOS** | Real-time GPS tracking against administrative `geo_zones` from Supabase with instant **SOS alert** dispatch to `sos_alerts` (`GeoFencePage.tsx`, `TouristLayout.tsx`). |
 | **Blockchain Digital Pass (ILP)** | Tamper-evident `SHA256` permit generation with `react-qr-code` passes, traveler profiles, and instant checkpoint verification (`TouristLayout.tsx`, `TravelerProfilePage.tsx`). |

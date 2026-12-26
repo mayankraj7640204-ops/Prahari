@@ -1,115 +1,166 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" width="100%" height="100%">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b1d15" />
-      <stop offset="55%" stop-color="#133426" />
-      <stop offset="100%" stop-color="#1c4935" />
+    <linearGradient id="obsidianBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070708" />
+      <stop offset="50%" stop-color="#110e0c" />
+      <stop offset="100%" stop-color="#090b0a" />
     </linearGradient>
-    <radialGradient id="emblemGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#3ecf8e" stop-opacity="0.22" />
-      <stop offset="65%" stop-color="#d9c598" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#0b1d15" stop-opacity="0" />
+    <radialGradient id="bronzeGlow" cx="76%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#905831" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#d4894e" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#070708" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3ecf8e" stop-opacity="0.35" />
-      <stop offset="100%" stop-color="#3ecf8e" stop-opacity="0" />
+    <radialGradient id="emeraldPulse" cx="76%" cy="50%" r="25%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#070708" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="sweepBeam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d4894e" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#d4894e" stop-opacity="0" />
     </linearGradient>
+    <linearGradient id="scanLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#905831" stop-opacity="0" />
+      <stop offset="50%" stop-color="#d4894e" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#905831" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect width="900" height="310" rx="18" />
+    </clipPath>
     <style>
-      @keyframes pulseRing {
-        0%, 100% { opacity: 0.25; transform: scale(1); }
-        50% { opacity: 0.55; transform: scale(1.04); }
+      @keyframes blinkLed {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.25; }
       }
-      @keyframes dotPulse {
-        0%, 100% { opacity: 0.4; }
-        50% { opacity: 1; }
+      @keyframes contourFloat {
+        0%, 100% { transform: translateY(0px); opacity: 0.16; }
+        50% { transform: translateY(-4px); opacity: 0.28; }
       }
-      .ring-outer {
-        transform-origin: 695px 125px;
-        animation: pulseRing 4s ease-in-out infinite;
+      @keyframes waveShift {
+        to { stroke-dashoffset: -40; }
       }
-      .ring-inner {
-        transform-origin: 695px 125px;
-        animation: pulseRing 4s ease-in-out 1.2s infinite;
-      }
-      .live-dot {
-        animation: dotPulse 2s ease-in-out infinite;
-      }
+      .led { animation: blinkLed 1.6s ease-in-out infinite; }
+      .contour { animation: contourFloat 7s ease-in-out infinite; }
+      .wave { stroke-dasharray: 6 4; animation: waveShift 2s linear infinite; }
     </style>
   </defs>
 
-  <!-- Main Card -->
-  <rect width="860" height="250" rx="16" fill="url(#bgGrad)" />
-  <rect x="0.5" y="0.5" width="859" height="249" rx="15.5" fill="none" stroke="#2d5a45" stroke-opacity="0.55" />
+  <g clip-path="url(#cardClip)">
+    <!-- Base Obsidian Canvas -->
+    <rect width="900" height="310" fill="url(#obsidianBg)" />
+    <rect width="900" height="310" fill="url(#bronzeGlow)" />
+    <rect width="900" height="310" fill="url(#emeraldPulse)" />
 
-  <!-- Subtle Grid Texture -->
-  <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
-    <line x1="0" y1="62" x2="860" y2="62" />
-    <line x1="0" y1="125" x2="860" y2="125" />
-    <line x1="0" y1="188" x2="860" y2="188" />
-    <line x1="215" y1="0" x2="215" y2="250" />
-    <line x1="430" y1="0" x2="430" y2="250" />
-    <line x1="645" y1="0" x2="645" y2="250" />
+    <!-- Topographic Mountain Contour Lines (NER Terrain) -->
+    <g fill="none" stroke="#905831" stroke-width="1" class="contour">
+      <path d="M-20,250 C120,210 220,275 360,230 C500,185 620,260 920,195" />
+      <path d="M-20,272 C140,232 240,292 380,250 C520,208 650,278 920,220" />
+      <path d="M-20,294 C160,255 270,305 410,270 C550,235 680,295 920,245" />
+      <path d="M440,-10 C540,55 620,15 740,65 C830,102 880,55 920,80" stroke-opacity="0.6" />
+      <path d="M480,-10 C570,40 650,5 760,48 C840,80 885,40 920,60" stroke-opacity="0.4" />
+    </g>
+
+    <!-- Subtle Tactical Grid -->
+    <g stroke="#ffffff" stroke-opacity="0.035" stroke-width="1">
+      <line x1="0" y1="77" x2="900" y2="77" />
+      <line x1="0" y1="155" x2="900" y2="155" />
+      <line x1="0" y1="232" x2="900" y2="232" />
+      <line x1="225" y1="0" x2="225" y2="310" />
+      <line x1="450" y1="0" x2="450" y2="310" />
+      <line x1="675" y1="0" x2="675" y2="310" />
+    </g>
+
+    <!-- Animated Vertical HUD Scanline -->
+    <rect x="0" y="0" width="900" height="2" fill="url(#scanLineGrad)" opacity="0.7">
+      <animate attributeName="y" values="0;310;0" dur="8s" repeatCount="indefinite" />
+    </rect>
+
+    <!-- Corner Tactical Brackets -->
+    <g stroke="#905831" stroke-width="1.5" fill="none" opacity="0.75">
+      <path d="M18,34 L18,18 L34,18" />
+      <path d="M866,18 L882,18 L882,34" />
+      <path d="M18,276 L18,292 L34,292" />
+      <path d="M866,292 L882,292 L882,276" />
+    </g>
+
+    <!-- Left Content -->
+    <!-- Top Dossier Badge -->
+    <rect x="44" y="34" width="286" height="26" rx="4" fill="#171311" stroke="#905831" stroke-opacity="0.65" />
+    <circle cx="59" cy="47" r="3.5" fill="#10b981" class="led" />
+    <text x="72" y="51" font-family="'Courier New', monospace" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#e2b48a">SIH 2026 // MINISTRY OF DONER</text>
+
+    <!-- Devanagari Watermark + Main Title -->
+    <text x="44" y="114" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" fill="#ffffff" letter-spacing="2">PRAHARI</text>
+    <text x="308" y="112" font-family="Georgia, serif" font-size="24" fill="#905831" opacity="0.85">प्रहरी</text>
+
+    <!-- Subtitle -->
+    <text x="46" y="145" font-family="'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="2" fill="#d4894e">SMART TOURIST SAFETY &amp; GEO-INTELLIGENCE</text>
+
+    <!-- Description Line -->
+    <text x="46" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#9ca3af">Live Geo-Fencing  ·  AI Incident Sentinel  ·  SHA-256 Digital ILP  ·  Offline SOS</text>
+
+    <!-- Telemetry Pills -->
+    <g font-family="'Courier New', monospace" font-size="10.5" font-weight="700" fill="#f3f4f6">
+      <rect x="44" y="204" width="122" height="28" rx="6" fill="#161412" stroke="#905831" stroke-opacity="0.55" />
+      <text x="105" y="222" text-anchor="middle">GEMINI 2.5</text>
+
+      <rect x="176" y="204" width="128" height="28" rx="6" fill="#161412" stroke="#905831" stroke-opacity="0.55" />
+      <text x="240" y="222" text-anchor="middle">LEAFLET + OSRM</text>
+
+      <rect x="314" y="204" width="122" height="28" rx="6" fill="#161412" stroke="#905831" stroke-opacity="0.55" />
+      <text x="375" y="222" text-anchor="middle">SUPABASE RLS</text>
+
+      <rect x="446" y="204" width="118" height="28" rx="6" fill="#161412" stroke="#10b981" stroke-opacity="0.55" />
+      <text x="505" y="222" text-anchor="middle" fill="#6ee7b7">SHA-256 ILP</text>
+    </g>
+
+    <!-- Live Coordinate Footer -->
+    <text x="46" y="270" font-family="'Courier New', monospace" font-size="10" letter-spacing="1.2" fill="#767676">SECTOR: NORTH-EAST INDIA  |  STATUS: ACTIVE GUARD  |  27.3314° N, 88.6138° E</text>
+
+    <!-- Right Tactical Orbital Radar & Shield HUD -->
+    <g transform="translate(715, 148)">
+      <!-- Outer Dashed Orbital Ring (Counter-Clockwise) -->
+      <circle r="106" fill="none" stroke="#905831" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 6">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="28s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Mid Segmented Ring (Clockwise) -->
+      <circle r="86" fill="none" stroke="#d4894e" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="28 14 8 14">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Inner Geo-Fence Polygon -->
+      <polygon points="0,-64 56,-28 46,42 -36,54 -60,-14" fill="#905831" fill-opacity="0.1" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.2" class="wave" />
+
+      <!-- Rotating Radar Sweep -->
+      <path d="M 0 0 L 0 -86 A 86 86 0 0 1 74 -43 Z" fill="url(#sweepBeam)">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5.5s" repeatCount="indefinite" />
+      </path>
+
+      <!-- Expanding Ping Wave -->
+      <circle r="18" fill="none" stroke="#10b981" stroke-width="1.2">
+        <animate attributeName="r" values="18;84" dur="3.2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.75;0" dur="3.2s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Tracked Tourist Nodes -->
+      <circle cx="-38" cy="-22" r="3" fill="#10b981">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="42" cy="24" r="3" fill="#f59e0b">
+        <animate attributeName="opacity" values="1;0.3;1" dur="1.7s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="32" cy="-38" r="2.5" fill="#ef4444" class="led" />
+
+      <!-- Center Prahari Shield -->
+      <path d="M0,-34 L28,-22 V4 C28,23 15,37 0,44 C-15,37 -28,23 -28,4 V-22 Z" fill="#0d0b0a" stroke="#d4894e" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M0,-23 L17,-15 V2 C17,14 9,23 0,28 C-9,23 -17,14 -17,2 V-15 Z" fill="#905831" fill-opacity="0.22" />
+      <circle cx="0" cy="2" r="4.5" fill="#10b981" class="led" />
+    </g>
+
+    <!-- Bottom-Right Signal Waveform -->
+    <path d="M 605 270 L 645 270 L 655 258 L 665 280 L 675 264 L 685 270 L 735 270 L 745 254 L 755 282 L 765 266 L 775 270 L 855 270" fill="none" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.65" class="wave" />
   </g>
 
-  <!-- Top Pill Badge -->
-  <rect x="44" y="30" width="214" height="24" rx="12" fill="#ffffff" fill-opacity="0.07" stroke="#d9c598" stroke-opacity="0.35" />
-  <circle cx="59" cy="42" r="3.2" fill="#3ecf8e" class="live-dot" />
-  <text x="70" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#d9c598">SIH 2026 · MINISTRY OF DONER</text>
-
-  <!-- Title & Subtitle -->
-  <text x="44" y="100" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#ffffff" letter-spacing="-0.5">Prahari</text>
-  <text x="44" y="130" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#c7d9cf">प्रहरी — Smart Tourist Safety &amp; Geo-Intelligence</text>
-
-  <!-- Feature Line -->
-  <text x="44" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#98b8a8">AI Incident Sentinel  ·  Live Geo-Fencing  ·  SHA-256 Digital ILP  ·  Offline SOS</text>
-
-  <!-- Bottom Tech Pills -->
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#e6f0eb">
-    <rect x="44" y="184" width="112" height="28" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.14" />
-    <text x="100" y="202" text-anchor="middle">Gemini 2.5 Flash</text>
-
-    <rect x="166" y="184" width="110" height="28" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.14" />
-    <text x="221" y="202" text-anchor="middle">Leaflet + OSRM</text>
-
-    <rect x="286" y="184" width="112" height="28" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.14" />
-    <text x="342" y="202" text-anchor="middle">Supabase + RLS</text>
-
-    <rect x="408" y="184" width="118" height="28" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.14" />
-    <text x="467" y="202" text-anchor="middle">SHA-256 QR Pass</text>
-  </g>
-
-  <!-- Right Emblem: Animated Radar + Shield -->
-  <circle cx="695" cy="125" r="105" fill="url(#emblemGlow)" />
-
-  <circle cx="695" cy="125" r="82" fill="none" stroke="#d9c598" stroke-opacity="0.18" stroke-width="1" class="ring-outer" />
-  <circle cx="695" cy="125" r="58" fill="#0d261b" fill-opacity="0.65" stroke="#3ecf8e" stroke-opacity="0.32" stroke-width="1.2" class="ring-inner" />
-
-  <!-- Rotating Radar Sweep -->
-  <g>
-    <path d="M 695 125 L 695 67 A 58 58 0 0 1 745 96 Z" fill="url(#sweepGrad)">
-      <animateTransform attributeName="transform" type="rotate" from="0 695 125" to="360 695 125" dur="7s" repeatCount="indefinite" />
-    </path>
-  </g>
-
-  <!-- Shield Icon -->
-  <path d="M695 92 L720 102 V122 C720 139 709 152 695 158 C681 152 670 139 670 122 V102 Z" fill="#133426" stroke="#d9c598" stroke-width="2.2" stroke-linejoin="round" />
-  <!-- Geo Pin / Sentinel Core inside Shield -->
-  <circle cx="695" cy="121" r="7" fill="none" stroke="#3ecf8e" stroke-width="2" />
-  <circle cx="695" cy="121" r="2.5" fill="#d9c598" class="live-dot" />
-
-  <!-- Floating Accent Particles -->
-  <circle cx="608" cy="76" r="2.2" fill="#d9c598" opacity="0.65">
-    <animate attributeName="cy" values="76;68;76" dur="4.5s" repeatCount="indefinite" />
-    <animate attributeName="opacity" values="0.3;0.85;0.3" dur="4.5s" repeatCount="indefinite" />
-  </circle>
-  <circle cx="786" cy="82" r="2" fill="#3ecf8e" opacity="0.7">
-    <animate attributeName="cy" values="82;90;82" dur="5s" repeatCount="indefinite" />
-    <animate attributeName="opacity" values="0.35;0.9;0.35" dur="5s" repeatCount="indefinite" />
-  </circle>
-  <circle cx="622" cy="182" r="1.8" fill="#3ecf8e" opacity="0.55">
-    <animate attributeName="cy" values="182;174;182" dur="3.8s" repeatCount="indefinite" />
-  </circle>
-  <circle cx="774" cy="176" r="2.4" fill="#d9c598" opacity="0.6">
-    <animate attributeName="cy" values="176;168;176" dur="4.2s" repeatCount="indefinite" />
-  </circle>
+  <!-- Outer Crisp Border -->
+  <rect x="0.5" y="0.5" width="899" height="309" rx="17.5" fill="none" stroke="#905831" stroke-opacity="0.45" />
 </svg>

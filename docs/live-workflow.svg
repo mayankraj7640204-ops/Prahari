@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 140" width="100%" height="100%">
+  <defs>
+    <linearGradient id="stripBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b0b0c" />
+      <stop offset="50%" stop-color="#14110f" />
+      <stop offset="100%" stop-color="#0b0b0c" />
+    </linearGradient>
+    <style>
+      @keyframes trackFlow {
+        to { stroke-dashoffset: -24; }
+      }
+      .track { stroke-dasharray: 6 6; animation: trackFlow 1.5s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="900" height="140" rx="14" fill="url(#stripBg)" stroke="#905831" stroke-opacity="0.4" />
+
+  <!-- Connecting Track -->
+  <line x1="115" y1="54" x2="785" y2="54" stroke="#905831" stroke-opacity="0.45" stroke-width="2" class="track" />
+
+  <!-- Traveling Telemetry Pulse -->
+  <circle cy="54" r="5" fill="#10b981">
+    <animate attributeName="cx" values="115;785" dur="4.5s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0.2;1;1;0.2" dur="4.5s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Stage 1 -->
+  <g transform="translate(115, 54)">
+    <circle r="18" fill="#171311" stroke="#d4894e" stroke-width="2" />
+    <text y="4" text-anchor="middle" font-family="'Courier New', monospace" font-size="11" font-weight="700" fill="#ffffff">01</text>
+    <text y="36" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#f3f4f6">Mint Digital ILP</text>
+    <text y="52" text-anchor="middle" font-family="'Courier New', monospace" font-size="9.5" fill="#9ca3af">SHA-256 QR Pass</text>
+  </g>
+
+  <!-- Stage 2 -->
+  <g transform="translate(338, 54)">
+    <circle r="18" fill="#171311" stroke="#d4894e" stroke-width="2" />
+    <text y="4" text-anchor="middle" font-family="'Courier New', monospace" font-size="11" font-weight="700" fill="#ffffff">02</text>
+    <text y="36" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#f3f4f6">Monitor &amp; Route</text>
+    <text y="52" text-anchor="middle" font-family="'Courier New', monospace" font-size="9.5" fill="#9ca3af">Geo-Fence + OSRM</text>
+  </g>
+
+  <!-- Stage 3 -->
+  <g transform="translate(562, 54)">
+    <circle r="18" fill="#171311" stroke="#f59e0b" stroke-width="2" />
+    <text y="4" text-anchor="middle" font-family="'Courier New', monospace" font-size="11" font-weight="700" fill="#ffffff">03</text>
+    <text y="36" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#f3f4f6">Detect Hazards</text>
+    <text y="52" text-anchor="middle" font-family="'Courier New', monospace" font-size="9.5" fill="#9ca3af">Gemini 2.5 Sentinel</text>
+  </g>
+
+  <!-- Stage 4 -->
+  <g transform="translate(785, 54)">
+    <circle r="18" fill="#12211b" stroke="#10b981" stroke-width="2" />
+    <text y="4" text-anchor="middle" font-family="'Courier New', monospace" font-size="11" font-weight="700" fill="#6ee7b7">04</text>
+    <text y="36" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#f3f4f6">Rapid Dispatch</text>
+    <text y="52" text-anchor="middle" font-family="'Courier New', monospace" font-size="9.5" fill="#6ee7b7">SOS + Offline SMS</text>
+  </g>
+</svg>

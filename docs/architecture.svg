@@ -1,67 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 240" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="100%" height="100%">
   <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090b" />
+      <stop offset="100%" stop-color="#12100e" />
+    </linearGradient>
     <style>
-      @keyframes dashFlow {
-        to { stroke-dashoffset: -20; }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -24; }
       }
-      .flow-line {
-        stroke-dasharray: 5 5;
-        animation: dashFlow 1.2s linear infinite;
+      @keyframes pulseCore {
+        0%, 100% { stroke-opacity: 0.45; }
+        50% { stroke-opacity: 0.95; }
       }
+      .dash { stroke-dasharray: 6 6; animation: flowDash 1.4s linear infinite; }
+      .core-ring { animation: pulseCore 3s ease-in-out infinite; }
     </style>
   </defs>
 
-  <!-- Outer Card -->
-  <rect width="860" height="240" rx="14" fill="#f6f4ee" stroke="#e2ddd0" stroke-width="1.2" />
+  <!-- Background Card -->
+  <rect width="900" height="320" rx="16" fill="url(#archBg)" stroke="#905831" stroke-opacity="0.4" />
 
-  <!-- Left Node: Tourist & Field Input -->
-  <rect x="28" y="45" width="196" height="150" rx="12" fill="#ffffff" stroke="#dcd6c8" stroke-width="1.2" />
-  <text x="126" y="74" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#8b7d65">TOURIST &amp; FIELD INPUT</text>
-  <text x="126" y="106" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#1f2924">GPS · SOS · Permit</text>
-  <text x="126" y="134" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#5e6862">Live Coordinates &amp; Geo-Fence</text>
-  <text x="126" y="154" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#5e6862">QR Check-in &amp; Route Query</text>
+  <!-- Subtle Blueprint Grid -->
+  <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+    <line x1="0" y1="80" x2="900" y2="80" />
+    <line x1="0" y1="160" x2="900" y2="160" />
+    <line x1="0" y1="240" x2="900" y2="240" />
+    <line x1="300" y1="0" x2="300" y2="320" />
+    <line x1="600" y1="0" x2="600" y2="320" />
+  </g>
 
-  <!-- Center Node: Prahari Core -->
-  <rect x="304" y="28" width="242" height="184" rx="14" fill="#103324" />
-  <text x="425" y="58" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1.4" fill="#9cc4b0">PRAHARI CORE</text>
-  <text x="425" y="92" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#ffffff">React 19 + Vite 8</text>
-  <text x="425" y="122" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#cde0d6">Geo-Fence &amp; Risk Engine</text>
-  <text x="425" y="143" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#cde0d6">SHA-256 Digital ILP Verification</text>
-  <text x="425" y="168" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#e6be63">Dual Auth (Tourist + Admin)</text>
+  <!-- Column Headers -->
+  <text x="135" y="28" text-anchor="middle" font-family="'Courier New', monospace" font-size="10" font-weight="700" letter-spacing="1.5" fill="#905831">01 // FIELD &amp; TOURIST EDGE</text>
+  <text x="450" y="28" text-anchor="middle" font-family="'Courier New', monospace" font-size="10" font-weight="700" letter-spacing="1.5" fill="#d4894e">02 // PRAHARI CORE ENGINE</text>
+  <text x="765" y="28" text-anchor="middle" font-family="'Courier New', monospace" font-size="10" font-weight="700" letter-spacing="1.5" fill="#10b981">03 // CLOUD &amp; COMMAND</text>
 
-  <!-- Right Nodes -->
-  <!-- Node 1: Gemini -->
-  <rect x="626" y="24" width="206" height="54" rx="10" fill="#ffffff" stroke="#dcd6c8" stroke-width="1.2" />
-  <text x="729" y="47" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1f2924">Gemini 2.5 Flash</text>
-  <text x="729" y="64" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#68726c">Sentinel · Itineraries · Safe Routes</text>
+  <!-- LEFT: 3 Edge Input Cards -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="34" y="46" width="202" height="60" rx="10" fill="#141312" stroke="#2a2623" />
+    <text x="50" y="71" font-size="12.5" font-weight="700" fill="#f3f4f6">Live GPS &amp; Geo-Fence</text>
+    <text x="50" y="90" font-family="'Courier New', monospace" font-size="10" fill="#9ca3af">GeoFencePage · TouristLayout</text>
 
-  <!-- Node 2: Supabase -->
-  <rect x="626" y="93" width="206" height="54" rx="10" fill="#ffffff" stroke="#dcd6c8" stroke-width="1.2" />
-  <text x="729" y="116" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1f2924">Supabase PostgreSQL</text>
-  <text x="729" y="133" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#68726c">Tourists · ILP · SOS · Geo-Zones</text>
+    <rect x="34" y="122" width="202" height="60" rx="10" fill="#141312" stroke="#2a2623" />
+    <text x="50" y="147" font-size="12.5" font-weight="700" fill="#f3f4f6">SHA-256 Digital ILP</text>
+    <text x="50" y="166" font-family="'Courier New', monospace" font-size="10" fill="#9ca3af">QR Pass · TravelerProfile</text>
 
-  <!-- Node 3: Maps & Weather -->
-  <rect x="626" y="162" width="206" height="54" rx="10" fill="#ffffff" stroke="#dcd6c8" stroke-width="1.2" />
-  <text x="729" y="185" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1f2924">Leaflet · OSRM · Open-Meteo</text>
-  <text x="729" y="202" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#68726c">Live Maps · Routing · Weather</text>
+    <rect x="34" y="198" width="202" height="60" rx="10" fill="#141312" stroke="#2a2623" />
+    <text x="50" y="223" font-size="12.5" font-weight="700" fill="#f3f4f6">Offline SOS Beacon</text>
+    <text x="50" y="242" font-family="'Courier New', monospace" font-size="10" fill="#9ca3af">sms:112 · emergencies sync</text>
+  </g>
 
-  <!-- Animated Connector Lines -->
-  <path id="pIn" d="M 224 120 L 304 120" fill="none" stroke="#b98a48" stroke-width="2" class="flow-line" />
-  <path id="pOut1" d="M 546 96 L 626 51" fill="none" stroke="#2d7a56" stroke-width="2" class="flow-line" />
-  <path id="pOut2" d="M 546 120 L 626 120" fill="none" stroke="#b98a48" stroke-width="2" class="flow-line" />
-  <path id="pOut3" d="M 546 144 L 626 189" fill="none" stroke="#2d7a56" stroke-width="2" class="flow-line" />
-
-  <!-- Animated Moving Pulses -->
-  <circle r="3.5" fill="#b98a48">
-    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 224 120 L 304 120" />
+  <!-- CENTER: Prahari Core -->
+  <rect x="318" y="48" width="264" height="208" rx="16" fill="#14100d" stroke="#905831" stroke-width="1.6" class="core-ring" />
+  <circle cx="450" cy="152" r="78" fill="none" stroke="#905831" stroke-opacity="0.18" stroke-dasharray="5 5">
+    <animateTransform attributeName="transform" type="rotate" from="0 450 152" to="360 450 152" dur="22s" repeatCount="indefinite" />
   </circle>
-  <circle r="3.5" fill="#2d7a56">
-    <animateMotion dur="2.1s" repeatCount="indefinite" path="M 546 96 L 626 51" />
+  <text x="450" y="84" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#ffffff">React 19 + Vite 8</text>
+  <text x="450" y="106" text-anchor="middle" font-family="'Courier New', monospace" font-size="10.5" fill="#d4894e">TypeScript 6 · Framer Motion 13</text>
+
+  <rect x="342" y="124" width="216" height="28" rx="6" fill="#1d1815" stroke="#362c25" />
+  <text x="450" y="142" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#e5e7eb">Geo-Fence &amp; Risk Scoring Engine</text>
+
+  <rect x="342" y="160" width="216" height="28" rx="6" fill="#1d1815" stroke="#362c25" />
+  <text x="450" y="178" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#e5e7eb">Crypto-JS SHA-256 Verification</text>
+
+  <rect x="342" y="196" width="216" height="28" rx="6" fill="#0f221b" stroke="#10b981" stroke-opacity="0.4" />
+  <text x="450" y="214" text-anchor="middle" font-family="'Courier New', monospace" font-size="11" font-weight="700" fill="#6ee7b7">Dual Auth (Tourist + Admin)</text>
+
+  <!-- RIGHT: 3 Cloud & Authority Cards -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="664" y="46" width="202" height="60" rx="10" fill="#141312" stroke="#2a2623" />
+    <text x="680" y="71" font-size="12.5" font-weight="700" fill="#f3f4f6">Gemini 2.5 Flash</text>
+    <text x="680" y="90" font-family="'Courier New', monospace" font-size="10" fill="#d4894e">Sentinel · Itineraries · Routes</text>
+
+    <rect x="664" y="122" width="202" height="60" rx="10" fill="#141312" stroke="#2a2623" />
+    <text x="680" y="147" font-size="12.5" font-weight="700" fill="#f3f4f6">Supabase PostgreSQL</text>
+    <text x="680" y="166" font-family="'Courier New', monospace" font-size="10" fill="#6ee7b7">ILP · SOS · Geo-Zones · RLS</text>
+
+    <rect x="664" y="198" width="202" height="60" rx="10" fill="#141312" stroke="#2a2623" />
+    <text x="680" y="223" font-size="12.5" font-weight="700" fill="#f3f4f6">OSRM + Open-Meteo</text>
+    <text x="680" y="242" font-family="'Courier New', monospace" font-size="10" fill="#9ca3af">Routing · Nominatim · Weather</text>
+  </g>
+
+  <!-- Bottom Authority Feedback Loop Bar -->
+  <rect x="34" y="274" width="832" height="28" rx="6" fill="#151210" stroke="#905831" stroke-opacity="0.45" />
+  <text x="450" y="292" text-anchor="middle" font-family="'Courier New', monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#e2b48a">AUTHORITY COMMAND CENTER (AdminDashboard.tsx)  ⇄  QR SCANNER · SOS DISPATCH · ZONE CONTROL</text>
+
+  <!-- Animated Data Flow Paths (Left -> Center) -->
+  <path d="M 236 76 C 277 76, 277 115, 318 115" fill="none" stroke="#905831" stroke-width="1.8" class="dash" />
+  <path d="M 236 152 L 318 152" fill="none" stroke="#d4894e" stroke-width="1.8" class="dash" />
+  <path d="M 236 228 C 277 228, 277 189, 318 189" fill="none" stroke="#ef4444" stroke-width="1.8" class="dash" />
+
+  <!-- Animated Data Flow Paths (Center -> Right) -->
+  <path d="M 582 115 C 623 115, 623 76, 664 76" fill="none" stroke="#d4894e" stroke-width="1.8" class="dash" />
+  <path d="M 582 152 L 664 152" fill="none" stroke="#10b981" stroke-width="1.8" class="dash" />
+  <path d="M 582 189 C 623 189, 623 228, 664 228" fill="none" stroke="#905831" stroke-width="1.8" class="dash" />
+
+  <!-- Moving Signal Packets -->
+  <circle r="3.5" fill="#d4894e">
+    <animateMotion dur="2s" repeatCount="indefinite" path="M 236 76 C 277 76, 277 115, 318 115" />
   </circle>
-  <circle r="3.5" fill="#b98a48">
-    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 546 120 L 626 120" />
+  <circle r="3.5" fill="#10b981">
+    <animateMotion dur="1.7s" repeatCount="indefinite" path="M 236 152 L 318 152" />
   </circle>
-  <circle r="3.5" fill="#2d7a56">
-    <animateMotion dur="2.1s" repeatCount="indefinite" path="M 546 144 L 626 189" />
+  <circle r="3.5" fill="#ef4444">
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 236 228 C 277 228, 277 189, 318 189" />
+  </circle>
+  <circle r="3.5" fill="#d4894e">
+    <animateMotion dur="2s" repeatCount="indefinite" path="M 582 115 C 623 115, 623 76, 664 76" />
+  </circle>
+  <circle r="3.5" fill="#10b981">
+    <animateMotion dur="1.7s" repeatCount="indefinite" path="M 582 152 L 664 152" />
+  </circle>
+  <circle r="3.5" fill="#d4894e">
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 582 189 C 623 189, 623 228, 664 228" />
   </circle>
 </svg>
