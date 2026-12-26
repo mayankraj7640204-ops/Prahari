@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/hero-banner.svg" alt="Prahari — SIH 2026 Tactical Geo-Intelligence Banner" width="100%" />
+  <img src="docs/prahari-hud-v2.svg" alt="Prahari — SIH 2026 Tactical Geo-Intelligence Banner" width="100%" />
 
   <h3>Smart Tourist Safety Monitoring &amp; Incident Response System — SIH 2026.</h3>
 
@@ -24,13 +24,13 @@
 **Prahari (प्रहरी)** is built strictly for **Smart India Hackathon (SIH 2026)** under the **Ministry of Development of North Eastern Region (MDoNER)** problem statement: *"Smart Tourist Safety Monitoring & Incident Response System using AI, Geo-Fencing, and Blockchain-based Digital ID."* Designed with an obsidian-and-bronze dual-perspective interface, it connects **live spatial geo-fencing**, **SHA-256 cryptographic Inner Line Permits (ILP)**, **Gemini 2.5 Flash** risk telemetry, **OSRM safe route planning**, and an **offline `sms:112` emergency beacon** backed by **Supabase PostgreSQL**.
 
 <div align="center">
-  <img src="docs/live-workflow.svg" alt="Prahari End-to-End Safety Lifecycle" width="100%" />
+  <img src="docs/prahari-lifecycle-v2.svg" alt="Prahari End-to-End Safety Lifecycle" width="100%" />
 </div>
 
 <br />
 
 <div align="center">
-  <img src="docs/architecture.svg" alt="Prahari Dual-Perspective System Architecture" width="100%" />
+  <img src="docs/prahari-mesh-v2.svg" alt="Prahari Dual-Perspective System Architecture" width="100%" />
 </div>
 
 ---
