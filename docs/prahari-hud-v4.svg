@@ -75,7 +75,7 @@
 
     <line x1="40" y1="70" x2="184" y2="70" stroke="#26201b" />
     <text x="40" y="90" font-family="'Courier New', monospace" font-size="9.5" fill="#767676">PROBLEM STATEMENT</text>
-    <text x="40" y="106" font-family="'Courier New', monospace" font-size="11" font-weight="700" fill="#e2b48a">SIH 2026 · MDoNER</text>
+    <text x="40" y="106" font-family="'Courier New', monospace" font-size="11" font-weight="700" fill="#e2b48a">SIH 2026</text>
 
     <text x="40" y="134" font-family="'Courier New', monospace" font-size="9.5" fill="#767676">SECTOR LOCK</text>
     <text x="40" y="150" font-family="'Courier New', monospace" font-size="10.5" fill="#f3f4f6">27.33°N · 88.61°E</text>
@@ -95,9 +95,7 @@
       <text x="450" y="50" font-family="'Courier New', monospace" font-size="10" font-weight="700" letter-spacing="1.6" fill="#e2b48a">NORTH-EAST INDIA SAFETY NET</text>
 
       <text x="450" y="114" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" letter-spacing="4" fill="#ffffff">PRAHARI</text>
-      <text x="450" y="142" font-family="Georgia, serif" font-size="19" fill="#d4894e" letter-spacing="2">प्रहरी  ·  THE SENTINEL</text>
-
-      <text x="450" y="205" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#d1d5db">AI Geo-Fencing  ·  Cryptographic ILP  ·  Safe Route Intelligence  ·  Emergency Dispatch</text>
+      <text x="450" y="142" font-family="Georgia, serif" font-size="21" fill="#d4894e" letter-spacing="2">प्रहरी</text>
     </g>
 
     <!-- Center Bottom Tech Chips -->

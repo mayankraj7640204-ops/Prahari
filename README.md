@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/prahari-hud-v2.svg" alt="Prahari — SIH 2026 Tactical Geo-Intelligence Banner" width="100%" />
+  <img src="docs/prahari-hud-v4.svg" alt="Prahari — SIH 2026 Tactical Geo-Intelligence Banner" width="100%" />
 
   <h3>Smart Tourist Safety Monitoring &amp; Incident Response System — SIH 2026.</h3>
 
