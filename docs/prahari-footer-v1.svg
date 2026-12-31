@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 165" width="100%" height="100%">
+  <defs>
+    <linearGradient id="footerBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060607" />
+      <stop offset="50%" stop-color="#130e0b" />
+      <stop offset="100%" stop-color="#080809" />
+    </linearGradient>
+    <radialGradient id="footerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#905831" stop-opacity="0.28" />
+      <stop offset="65%" stop-color="#d4894e" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#060607" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="footerRidge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#905831" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="#d4894e" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.65" />
+    </linearGradient>
+    <linearGradient id="footerSweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d4894e" stop-opacity="0" />
+      <stop offset="50%" stop-color="#d4894e" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#d4894e" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="footerClip">
+      <rect width="900" height="165" rx="16" />
+    </clipPath>
+    <style>
+      @keyframes footerDash { to { stroke-dashoffset: -32; } }
+      @keyframes footerPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+      .f-dash { stroke-dasharray: 6 6; animation: footerDash 1.8s linear infinite; }
+      .f-led { animation: footerPulse 1.8s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#footerClip)">
+    <rect width="900" height="165" fill="url(#footerBg)" />
+    <rect width="900" height="165" fill="url(#footerGlow)" />
+
+    <!-- Subtle Shimmer Sweep -->
+    <rect x="-180" y="0" width="180" height="165" fill="url(#footerSweep)">
+      <animate attributeName="x" values="-180;900" dur="6s" repeatCount="indefinite" />
+    </rect>
+
+    <!-- Corner Tactical Brackets -->
+    <g stroke="#d4894e" stroke-width="1.5" fill="none" opacity="0.65">
+      <path d="M16,30 L16,16 L30,16" />
+      <path d="M870,16 L884,16 L884,30" />
+      <path d="M16,135 L16,149 L30,149" />
+      <path d="M870,149 L884,149 L884,135" />
+    </g>
+
+    <!-- Horizon Ridge & Traveling Traveler Beacon -->
+    <path d="M 0 132 L 140 112 L 260 124 L 390 102 L 510 122 L 640 104 L 770 122 L 900 108 L 900 165 L 0 165 Z" fill="#120e0b" fill-opacity="0.9" />
+    <path d="M 0 132 L 140 112 L 260 124 L 390 102 L 510 122 L 640 104 L 770 122 L 900 108" fill="none" stroke="url(#footerRidge)" stroke-width="1.6" />
+    <path d="M 0 142 L 160 124 L 290 136 L 420 116 L 550 134 L 680 118 L 810 134 L 900 122" fill="none" stroke="#10b981" stroke-opacity="0.35" stroke-width="1.2" class="f-dash" />
+    <circle r="3.5" fill="#10b981">
+      <animateMotion dur="6.5s" repeatCount="indefinite" path="M 0 142 L 160 124 L 290 136 L 420 116 L 550 134 L 680 118 L 810 134 L 900 122" />
+    </circle>
+
+    <!-- Floating Ambient Particles -->
+    <circle cx="120" cy="42" r="2" fill="#d4894e" opacity="0.6">
+      <animate attributeName="cy" values="42;34;42" dur="4s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="780" cy="46" r="2.2" fill="#10b981" opacity="0.65">
+      <animate attributeName="cy" values="46;38;46" dur="4.6s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="210" cy="78" r="1.6" fill="#e2b48a" opacity="0.5">
+      <animate attributeName="opacity" values="0.2;0.8;0.2" dur="3.2s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="690" cy="74" r="1.8" fill="#d4894e" opacity="0.55">
+      <animate attributeName="opacity" values="0.8;0.2;0.8" dur="3.5s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Center Emblem + Thank You Message -->
+    <g transform="translate(450, 44)" text-anchor="middle">
+      <!-- Mini Pulsing Shield -->
+      <circle cx="-178" cy="12" r="16" fill="none" stroke="#10b981" stroke-opacity="0.4" stroke-width="1">
+        <animate attributeName="r" values="12;24" dur="2.6s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.7;0" dur="2.6s" repeatCount="indefinite" />
+      </circle>
+      <path d="M-178,-1 L-166,4 V13 C-166,20 -171,25 -178,28 C-185,25 -190,20 -190,13 V4 Z" fill="#0d0b0a" stroke="#d4894e" stroke-width="1.6" />
+      <circle cx="-178" cy="13" r="2.5" fill="#10b981" class="f-led" />
+
+      <text x="12" y="12" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700" letter-spacing="0.8" fill="#ffffff">Thank You for Exploring Prahari</text>
+      <text x="12" y="38" font-family="'Courier New', monospace" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#d4894e">SAFER JOURNEYS  ·  SMART INDIA HACKATHON 2026</text>
+    </g>
+  </g>
+
+  <rect x="0.5" y="0.5" width="899" height="164" rx="15.5" fill="none" stroke="#905831" stroke-opacity="0.45" />
+</svg>

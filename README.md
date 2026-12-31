@@ -90,3 +90,9 @@ npm install
 # 4. Start the development server
 npm run dev
 ```
+
+---
+
+<div align="center">
+  <img src="docs/prahari-footer-v1.svg" alt="Thank You for Exploring Prahari — SIH 2026" width="100%" />
+</div>
